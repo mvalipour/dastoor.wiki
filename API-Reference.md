@@ -1,8 +1,12 @@
 # dastoor API Reference
 
+## Builder
+
 ### .node()
 
 // TODO:
+
+## Command
 
 ### .help()
 
@@ -13,5 +17,11 @@
 // TODO:
 
 ### .configure()
+
+// TODO:
+
+## Runner
+
+### .run()
 
 // TODO:
