@@ -87,6 +87,8 @@ This method can be used to specify the help configuration for a command.
 }
 ```
 
+> help configuration can be simply `'some description'` that is a simpler form of above syntax with just `description` option.
+
 ### .controller(*controller*)
 
 This method is used to set the command controller.
