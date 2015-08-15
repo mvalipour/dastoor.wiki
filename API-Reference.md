@@ -24,7 +24,8 @@ This method creates (if not exists) or configures (if already configured before)
 {
   terminal: ...,
   help: ...,
-  controller: ...
+  controller: ...,
+  alias: ...
 }
 ```
 
@@ -33,6 +34,15 @@ This method creates (if not exists) or configures (if already configured before)
 - **help (object):** [optional] command help configuration -- see *help* section below.
 
 - **controller (function):** [optional for non-terminal commands] command controller -- see *controller* section below.
+
+- **alias (string):** [optional] In case you want to use an alternative name for a command you can provide it in this option. 
+
+for example a command `my-cli.foo` with `alias: f` can be access in terminal by either of the following:
+
+```
+my-cli foo
+my-cli f
+```
 
 ## Command
 
