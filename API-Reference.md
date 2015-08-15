@@ -83,15 +83,57 @@ This method is used to set the command controller.
 
 Controller is the main function of the command that is invoked when the command is reached in terminal by the user.
 
-Any trailing argument in terminal will be parsed by [minimist](https://github.com/substack/minimist) and passed to this function as the first input argument.
+Any trailing argument in terminal will be parsed by [minimist][1] and passed to this function as the input.
 
+```
+my-cli test -a --test 2
+```
+```javascript
+cli.node('my-cli', { terminal: true })
+.controller(function(args){
+    console.log(args._.indexOf('test') !== -1);
+    console.log(args.a === true);
+    console.log(args.test === 2);
+});
+```
 
-### .configure()
+If this function returns 'h' as the return value, runner will render help of this command in the output.
 
-// TODO:
+### .configure(*config*)
+
+This method can be used to configure various options on a command; identical to `config` parameter in `builder.node()` method. -- see above for details
+
+for example:
+
+```javascript
+cli.node('my-cli')
+.configure({ terminal: true });
+```
 
 ## Runner
 
-### .run()
+### Runner(*options*)
 
-// TODO:
+The constructor for *dastoor* runner.
+
+- **options (object):** [optional] options to use during running the cli. Following is the list of options you can pass-in along-side the default values that will be used if you don't do so:
+
+```javascript
+{
+    log: console.log,
+    errorLog: console.log,
+    helpLog: console.log,
+    shortHelpKey: 'h',
+    longHelpKey: 'help',
+    helpKeyDescription: 'show this help'
+}
+```
+
+### .run(*root*, *args*)
+
+This method is what you call in your main file to fire-off your command-line interface.
+
+- **root (Command):** is the root command of your cli app. -- typically this is the `builder.node('my-cli')` value.
+- **args (array):** is the array of input arguments. (typically `process.argv.splice(2)`) Runner will traverse through this list and find sub-commands. once reached a terminal point, will parse the rest of the list using [minimist][1] and pass to command controller.
+
+[1]: https://github.com/substack/minimist
