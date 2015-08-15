@@ -4,7 +4,7 @@
 
 Builder is what you use to create or access commands. *dastoor* provides you with a single instance of it's builder:
 
-```
+```javascript
 var cli = require('dastoor').builder;
 ```
 
@@ -18,32 +18,73 @@ This method creates (if not exists) or configures (if already configured before)
 
 ### .node(*path*, *config*)
 
-**config (object)** is an object that contains various different configuration parameters about the command:
+**config (object)** is an object that contains various different configuration parameters for the command.
 
-```
+```javascript
 {
-  terminal: true,
-  help: {},
-  controller: function(){}
+  terminal: ...,
+  help: ...,
+  controller: ...
 }
 ```
 
-- **terminal (bool):** specifies whether this is a terminal command or not -- a terminal command is a command that does not contain any sub-commands. This tells the runner that any trailing parameters that appear after this command must not be treated as sub-commands and only be passed in as arguments.
+- **terminal (bool):** [optional] specifies whether this is a terminal command or not -- a terminal command is a command that does not contain any sub-commands. This tells the runner that any trailing parameters that appear after this command must not be treated as sub-commands and only be passed in as arguments.
 
-- **help (object):** command help configuration -- see *help* section below.
+- **help (object):** [optional] command help configuration -- see *help* section below.
 
-- **help (object):** command controller -- see *controller* section below.
+- **controller (function):** [optional for non-terminal commands] command controller -- see *controller* section below.
 
 ## Command
 
 ### .help(*help*)
 
-// TODO:
+This method can be used to specify the help configuration for a command.
+
+**help (object)** is an object that contains help configuration for the command. 
+
+```javascript
+{
+  description: 'some description',
+  options: ...,
+  usage: ...
+}
+```
+
+**description (string):** [optional] a short description about this command. this is the text used to render help for this command and usage on it's parent command.
+
+**options (array):** [optional] an array of objects describing options of this command. e.g.:
+
+```javascript
+{
+   options: [{
+        name: '-v, --version',
+        description: 'my-cli version'
+   },{
+        name: '-d, --date',
+        description: 'your date...'
+   }]
+}
+```
+
+**usage (array):** [optional] an array of strings to describe the usage of this command. -- note that *dastoor* by default outputs a basic usage for sub-commands and this is purely in case you want to give your users more advance usage tips. an example of usage options:
+
+```javascript
+{
+    usage: [
+        'my-cli -a -d',
+        'my-cli -a --some-other-things'
+    ]
+}
+```
 
 ### .controller(*controller*)
 
-Any trailing argument will be passed to this function as input argument.
-// TODO:
+This method is used to set the command controller.
+
+Controller is the main function of the command that is invoked when the command is reached in terminal by the user.
+
+Any trailing argument in terminal will be parsed by [minimist](https://github.com/substack/minimist) and passed to this function as the first input argument.
+
 
 ### .configure()
 
