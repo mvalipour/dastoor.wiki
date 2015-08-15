@@ -1,4 +1,4 @@
-# dastoor
+# dastoor wiki
 
 ## Table of content
 
